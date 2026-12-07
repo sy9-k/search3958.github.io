@@ -229,6 +229,19 @@
     background: var(--md-sys-color-error-container, #ffdad6); color: var(--md-sys-color-on-error-container, #410002);
   }
   .sync-warn md-icon { font-size: 20px; flex: none; }
+  .sync-head { display: flex; align-items: center; gap: 14px; }
+  .sync-badge {
+    width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);
+  }
+  .sync-badge.warn { background: var(--md-sys-color-error); color: #fff; }
+  .sync-badge.busy md-icon { animation: spin 1s linear infinite; }
+  .sync-head-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .sync-head-text strong { font-size: 16px; font-weight: 500; line-height: 22px; }
+  .sync-head-text span { font-size: 13px; line-height: 18px; color: var(--md-sys-color-on-surface-variant); }
+  .sync-note { display: flex; gap: 8px; margin: 0; font-size: 12px; line-height: 18px; color: var(--md-sys-color-on-surface-variant); }
+  .sync-note md-icon { font-size: 18px; flex: none; }
+  md-dialog.sync [slot="content"] > md-text-button { align-self: flex-start; margin-left: -12px; }
   .sync-error { margin: 0; font-size: 13px; line-height: 18px; color: var(--md-sys-color-error); }
   .sync-error:empty { display: none; }
   #syncBtn.needs { position: relative; }
@@ -534,6 +547,7 @@ function setSyncIcon(state) {
   const icon = btn.querySelector("md-icon");
   if (icon) icon.textContent = state === "syncing" ? "sync" : state === "error" ? "sync_problem" : "cloud_sync";
   btn.classList.toggle("syncing", state === "syncing");
+  if (syncDialog && syncDialog.settings) syncDialog.update();
   btn.title = lastSyncedAt ? `最後の同期: ${new Date(lastSyncedAt).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })}` : "SK's Toolbox と同期";
 }
 
@@ -654,6 +668,69 @@ function openSyncDialog(initialError = "") {
   [p1, p2].forEach(i => { if (i) i.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); submit(); } }); });
 }
 
+// 同期の設定（ふだん同期がオンのとき。Toolbox の設定の「オンライン同期」を、記録メモ向けに軽くしたもの）
+function openSyncSettings() {
+  if (syncDialog) return;
+  const dlg = mdEl("md-dialog", { class: "sync", "aria-label": "SK's Toolbox との同期" });
+  const logo = mdEl("img", { slot: "icon", src: "https://sk-hub.jp/assets/logo.svg", alt: "SK Hub Systems" });
+  const content = mdEl("div", { slot: "content" });
+
+  const head = mdEl("div", { class: "sync-head" });
+  const badge = mdEl("span", { class: "sync-badge" });
+  const badgeIcon = mdEl("md-icon", {}, "cloud_done");
+  badge.appendChild(badgeIcon);
+  const txt = mdEl("div", { class: "sync-head-text" });
+  const state = mdEl("strong", {}, "同期はオンです");
+  const sub = mdEl("span");
+  txt.append(state, sub);
+  head.append(badge, txt);
+  content.appendChild(head);
+  content.appendChild(mdEl("p", { class: "sync-lead" }, "記録メモのメモを、SK's Toolbox の Memo と同期しています。Toolbox で装飾したメモは、ここでは文字だけが表示され、編集は Toolbox で行います。"));
+  const err = mdEl("p", { class: "sync-error", role: "alert" });
+  content.appendChild(err);
+  const note = mdEl("p", { class: "sync-note" });
+  note.append(mdEl("md-icon", {}, "encrypted"), mdEl("span", {}, "端末で暗号化してから、SK Hub Systems アカウントに保存しています。SK にも中身は読めません。"));
+  content.appendChild(note);
+
+  const actions = mdEl("div", { slot: "actions" });
+  const stop = mdEl("md-text-button", {}, "この端末で同期をやめる");
+  const open = mdEl("md-text-button", { href: toolboxMemoUrl(syncState.uid || ""), target: "_blank" }, "Toolbox の Memo");
+  const now = mdEl("md-filled-tonal-button", {}, "今すぐ同期");
+  const close = mdEl("md-text-button", {}, "閉じる");
+  actions.append(open, now, close);
+  content.appendChild(stop);
+  dlg.append(logo, mdEl("div", { slot: "headline" }, "SK's Toolbox との同期"), content, actions);
+  document.body.appendChild(dlg);
+
+  let lastErr = "";
+  const draw = msg => {
+    if (msg !== undefined) lastErr = msg;
+    const problem = !!lastErr;
+    badge.classList.toggle("busy", syncing);
+    badge.classList.toggle("warn", problem && !syncing);
+    badgeIcon.textContent = syncing ? "sync" : problem ? "sync_problem" : "cloud_done";
+    state.textContent = problem && !syncing ? "同期できませんでした" : "同期はオンです";
+    sub.textContent = syncing ? "同期しています…"
+      : lastSyncedAt ? `最後に同期: ${new Date(lastSyncedAt).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })}`
+      : "まだ同期していません";
+    err.textContent = syncing ? "" : lastErr;
+    now.disabled = syncing;
+  };
+  const prevFocus = document.activeElement;
+  dlg.addEventListener("closed", () => { dlg.remove(); syncDialog = null; if (prevFocus && prevFocus.focus) prevFocus.focus(); });
+  close.addEventListener("click", () => dlg.close());
+  now.addEventListener("click", () => { draw(""); runSync({ silent: false }); });
+  stop.addEventListener("click", () => {
+    sync.forget();
+    syncPendingError = "";
+    dlg.close();
+    refreshSyncState({ auto: false }).then(() => showSnackbar("この端末の同期をやめました。アカウントのデータは消えていません。"));
+  });
+  syncDialog = { update: draw, settings: true };
+  draw("");
+  dlg.show();
+}
+
 async function refreshSyncState({ auto = true } = {}) {
   if (!user) { syncState = { status: "signed-out" }; renderSyncBar(); return; }
   try {
@@ -752,6 +829,7 @@ async function handleSyncError(e, silent) {
     return;
   }
   if (!silent) showSnackbar("同期できませんでした。通信を確かめて、もう一度お試しください。");
+  if (syncDialog && syncDialog.settings) syncDialog.update("通信を確かめて、もう一度お試しください。");
 }
 
 // 同期をまとめて 1 本ずつ動かす（編集のたびに走らないよう、少し待ってから）
@@ -767,7 +845,7 @@ function scheduleSync() {
 }
 
 $("syncBtn").onclick = () => {
-  if (syncState.status === "ready") runSync({ silent: false });
+  if (syncState.status === "ready") openSyncSettings();
   else openSyncDialog(syncPendingError);
 };
 let syncQueue = Promise.resolve();
