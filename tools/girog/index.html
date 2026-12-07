@@ -229,6 +229,8 @@
     box-shadow: 0 4px 8px 3px rgba(0, 0, 0, .15), 0 1px 3px rgba(0, 0, 0, .3);
     animation: tbd-rise .3s cubic-bezier(.2, 0, 0, 1);
   }
+  .tbd-brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--md-sys-color-on-surface-variant); }
+  .tbd-brand img { width: 20px; height: 20px; }
   .tbd > md-icon { align-self: center; font-size: 24px; color: var(--md-sys-color-on-surface-variant); }
   .tbd-title { margin: 4px 0 4px; text-align: center; font-size: 24px; font-weight: 400; line-height: 32px; }
   .tbd-text { margin: 0; font-size: 14px; line-height: 20px; color: var(--md-sys-color-on-surface-variant); }
@@ -595,7 +597,10 @@ function openSyncDialog(initialError = "") {
     : mode === "unlock" ? "Toolbox の Memo で決めた、同期用のパスフレーズを入れてください。パスフレーズはサーバーに送りません。"
     : mode === "connect" ? "SK Hub Systems アカウントで SK's Toolbox に接続すると、Toolbox の Memo とメモをそろえられます。"
     : "少し待ってから、もう一度お試しください。";
-  box.append(tbdIcon(icon), tbdEl("h2", "tbd-title", title), tbdEl("p", "tbd-text", lead));
+  const brand = tbdEl("div", "tbd-brand");
+  const logo = tbdEl("img"); logo.src = "https://sk-hub.jp/assets/logo.svg"; logo.alt = "";
+  brand.append(logo, tbdEl("span", "", "SK Hub Systems アカウント"));
+  box.append(brand, tbdIcon(icon), tbdEl("h2", "tbd-title", title), tbdEl("p", "tbd-text", lead));
   box.setAttribute("aria-label", title);
 
   let p1 = null, p2 = null;
