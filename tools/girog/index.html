@@ -307,12 +307,13 @@
   }
   .sync-error { margin: 0; font-size: 13px; line-height: 18px; color: var(--md-sys-color-error); }
   .sync-error:empty { display: none; }
-  #syncBtn.needs { position: relative; }
-  #syncBtn.needs::after {
+  #syncBtn.needs, #syncBtn.error { position: relative; }
+  #syncBtn.needs::after, #syncBtn.error::after {
     content: ""; position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 50%;
     background: var(--md-sys-color-error); box-shadow: 0 0 0 2px var(--md-sys-color-surface); pointer-events: none;
   }
-  #syncBtn.syncing md-icon { animation: spin 1s linear infinite; }
+  #syncBtn .sync-logo { width: 24px; height: 24px; display: block; }
+  #syncBtn.syncing .sync-logo { animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* Toolbox で装飾したメモ（読み取り専用） */
@@ -350,7 +351,7 @@
       <md-filled-tonal-icon-button id="trashOpenBtn" aria-label="ゴミ箱"><md-icon>delete</md-icon></md-filled-tonal-icon-button>
 
       <!-- SK's Toolbox の Memo と同期（ログインしていて、パスフレーズを入れてあるとき） -->
-      <md-filled-tonal-icon-button id="syncBtn" aria-label="SK's Toolbox と同期" hidden><md-icon>cloud_sync</md-icon></md-filled-tonal-icon-button>
+      <md-filled-tonal-icon-button id="syncBtn" aria-label="SK's Toolbox と同期" hidden><img class="sync-logo" src="https://sk-hub.jp/assets/logo.svg" alt=""></md-filled-tonal-icon-button>
 
       <md-filled-button id="addBtn">新規記録メモ</md-filled-button>
 
@@ -607,9 +608,8 @@ let lastFocusSync = 0;
 
 function setSyncIcon(state) {
   const btn = $("syncBtn");
-  const icon = btn.querySelector("md-icon");
-  if (icon) icon.textContent = state === "syncing" ? "sync" : state === "error" ? "sync_problem" : "cloud_sync";
   btn.classList.toggle("syncing", state === "syncing");
+  btn.classList.toggle("error", state === "error");
   if (syncDialog && syncDialog.settings) syncDialog.update();
   btn.title = lastSyncedAt ? `最後の同期: ${new Date(lastSyncedAt).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })}` : "SK's Toolbox と同期";
 }
