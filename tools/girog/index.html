@@ -209,6 +209,15 @@
     --md-ref-typeface-plain: "M PLUS 1", "Noto Sans JP", sans-serif;
   }
   /* ---------- SK's Toolbox との連携のダイアログ（Toolbox の同期のダイアログと同じ見た目） ---------- */
+  /* ダイアログの中だけ、SK Hub（Toolbox）の配色 */
+  .tbd {
+    --md-sys-color-primary: #314cbe; --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-surface: #faf8ff; --md-sys-color-on-surface: #1a1b22; --md-sys-color-on-surface-variant: #45464f;
+    --md-sys-color-surface-container-high: #e7e7f2; --md-sys-color-surface-container-highest: #e1e2ec;
+    --md-sys-color-outline: #767680; --md-sys-color-error: #ba1a1a;
+    --md-text-button-label-text-color: #314cbe;
+    --md-filled-button-container-color: #314cbe; --md-filled-button-label-text-color: #ffffff;
+  }
   .tbd-scrim {
     position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px;
     background: rgba(0, 0, 0, .32); animation: tbd-fade .2s linear;
@@ -225,8 +234,8 @@
   .tbd-text { margin: 0; font-size: 14px; line-height: 20px; color: var(--md-sys-color-on-surface-variant); }
   .tbd-field {
     display: flex; flex-direction: column; gap: 4px; padding: 8px 16px 6px; border-radius: 4px 4px 0 0;
-    background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
-    box-shadow: inset 0 -1px 0 var(--md-sys-color-on-surface-variant, #49454f);
+    background: var(--md-sys-color-surface-container-highest);
+    box-shadow: inset 0 -1px 0 var(--md-sys-color-on-surface-variant);
   }
   .tbd-field:focus-within { box-shadow: inset 0 -2px 0 var(--md-sys-color-primary); }
   .tbd-field span { font-size: 12px; line-height: 16px; color: var(--md-sys-color-on-surface-variant); }
