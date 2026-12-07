@@ -12,6 +12,7 @@
 <!-- アイコン・フォント -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;500;700;800&display=swap" rel="stylesheet">
 
 <!-- 既存のM3カラーテーマ -->
 <link rel="stylesheet" href="../m3color.css">
@@ -201,6 +202,12 @@
     margin-left: 4px;
   }
 
+  /* SK Hub 関連（アカウントのカードと、同期のダイアログ）だけ、SK Hub と同じ M PLUS 1 */
+  sk-account-button, .tbd {
+    font-family: "M PLUS 1", "Noto Sans JP", sans-serif;
+    --md-ref-typeface-brand: "M PLUS 1", "Noto Sans JP", sans-serif;
+    --md-ref-typeface-plain: "M PLUS 1", "Noto Sans JP", sans-serif;
+  }
   /* ---------- SK's Toolbox との連携のダイアログ（Toolbox の同期のダイアログと同じ見た目） ---------- */
   .tbd-scrim {
     position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px;
