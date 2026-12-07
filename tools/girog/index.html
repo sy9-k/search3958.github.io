@@ -218,6 +218,8 @@
     --md-sys-color-secondary-container: #dde1ff; --md-sys-color-on-secondary-container: #0a1a5c;
     --md-dialog-container-color: #e7e7f2;
   }
+  /* 大きさは、前の同期のダイアログ（幅 440px）のまま */
+  md-dialog.sync:not([fullscreen]) { width: min(440px, calc(100vw - 48px)); min-width: 0; max-width: 440px; }
   md-dialog.sync [slot="icon"] img { width: 32px; height: 32px; display: block; }
   md-dialog.sync [slot="content"] { display: flex; flex-direction: column; gap: 16px; }
   md-dialog.sync md-filled-text-field { width: 100%; }
@@ -562,8 +564,8 @@ function openSyncDialog(initialError = "") {
   const mode = st === "no-key" ? "create" : st === "locked" ? "unlock" : st === "not-connected" ? "connect" : "problem";
   const title = mode === "create" ? "同期用のパスフレーズを決める" : mode === "unlock" ? "同期用のパスフレーズを入力"
     : mode === "connect" ? "SK's Toolbox と連携する" : "同期できません";
-  const lead = mode === "create" ? "SK Hub Systems アカウントで、Toolbox の Memo と同期します。Toolbox の Memo と同じパスフレーズにすると、Memo のメモをここでも読み書きできます。メモは、このパスフレーズで暗号化してから保存します。SK にも中身は読めません。"
-    : mode === "unlock" ? "SK Hub Systems アカウントの同期用のパスフレーズです。Toolbox の Memo で決めたものを入れてください。パスフレーズはサーバーに送りません。"
+  const lead = mode === "create" ? "Toolbox の Memo と同じパスフレーズにすると、Memo のメモをここでも読み書きできます。メモは、このパスフレーズで暗号化してから SK Hub Systems アカウントに保存します。SK にも中身は読めません。"
+    : mode === "unlock" ? "Toolbox の Memo で決めた、同期用のパスフレーズを入れてください。パスフレーズはサーバーに送りません。"
     : mode === "connect" ? "SK Hub Systems アカウントで SK's Toolbox に接続すると、Toolbox の Memo とメモをそろえられます。"
     : "少し待ってから、もう一度お試しください。";
   const okLabel = mode === "create" ? "決めて同期を始める" : mode === "unlock" ? "同期を始める" : mode === "connect" ? "アカウントで接続する" : "もう一度試す";
