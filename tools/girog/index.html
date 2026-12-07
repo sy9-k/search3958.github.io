@@ -206,7 +206,7 @@
   sk-account-button { font-family: "M PLUS 1", "Noto Sans JP", sans-serif; }
 
   /* SK Hub Systems の同期ダイアログ（Material 3 の md-dialog。この中だけ SK Hub の配色と M PLUS 1） */
-  md-dialog.sync {
+  md-dialog.sync, .sks-overlay {
     font-family: "M PLUS 1", "Noto Sans JP", sans-serif;
     --md-ref-typeface-brand: "M PLUS 1", "Noto Sans JP", sans-serif;
     --md-ref-typeface-plain: "M PLUS 1", "Noto Sans JP", sans-serif;
@@ -229,19 +229,61 @@
     background: var(--md-sys-color-error-container, #ffdad6); color: var(--md-sys-color-on-error-container, #410002);
   }
   .sync-warn md-icon { font-size: 20px; flex: none; }
-  .sync-head { display: flex; align-items: center; gap: 14px; }
-  .sync-badge {
-    width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center;
-    background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);
+  /* SK's Toolbox の設定画面（/toolbox/shared/settings.js の .tbs-*）と同じ作りの、同期の設定 */
+  .sks-overlay {
+    position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center;
+    background: rgba(0, 0, 0, .32); animation: sks-fade .2s linear;
+    color: var(--md-sys-color-on-surface);
   }
-  .sync-badge.warn { background: var(--md-sys-color-error); color: #fff; }
-  .sync-badge.busy md-icon { animation: spin 1s linear infinite; }
-  .sync-head-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .sync-head-text strong { font-size: 16px; font-weight: 500; line-height: 22px; }
-  .sync-head-text span { font-size: 13px; line-height: 18px; color: var(--md-sys-color-on-surface-variant); }
-  .sync-note { display: flex; gap: 8px; margin: 0; font-size: 12px; line-height: 18px; color: var(--md-sys-color-on-surface-variant); }
-  .sync-note md-icon { font-size: 18px; flex: none; }
-  md-dialog.sync [slot="content"] > md-text-button { align-self: flex-start; margin-left: -12px; }
+  .sks-panel {
+    display: flex; flex-direction: column; box-sizing: border-box;
+    width: min(560px, calc(100vw - 48px)); max-height: min(820px, calc(100dvh - 48px));
+    border-radius: 28px; overflow: hidden; background: var(--md-sys-color-surface-container-high);
+    box-shadow: 0 4px 8px 3px rgba(0, 0, 0, .15), 0 1px 3px rgba(0, 0, 0, .3);
+    animation: sks-rise .35s cubic-bezier(.2, 0, 0, 1);
+  }
+  .sks-bar { display: flex; align-items: center; gap: 4px; min-height: 64px; padding: 8px 8px 0 4px; flex: none; }
+  .sks-bar h2 { margin: 0 0 0 4px; font-size: 22px; font-weight: 400; line-height: 28px; }
+  .sks-body { overflow-y: auto; padding: 0 0 24px; }
+  .sks-section { padding: 8px 0; }
+  .sks-section + .sks-section { border-top: 1px solid var(--md-sys-color-outline-variant, #c6c5d0); }
+  .sks-section-title { margin: 12px 24px 4px; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--md-sys-color-primary); }
+  .sks-account { margin: 4px 16px 8px; padding: 16px; border-radius: 16px; background: var(--md-sys-color-surface-container-highest); }
+  .sks-account-top { display: flex; align-items: center; gap: 16px; }
+  .sks-avatar {
+    display: grid; place-items: center; width: 56px; height: 56px; flex: none; overflow: hidden; border-radius: 50%;
+    background: #2563eb; color: #fff; font-size: 24px; font-weight: 700; line-height: 1;
+  }
+  .sks-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .sks-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .sks-name, .sks-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sks-name { font-size: 18px; font-weight: 500; line-height: 24px; }
+  .sks-email { font-size: 13px; line-height: 18px; color: var(--md-sys-color-on-surface-variant); }
+  .sks-status { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; font-weight: 500; color: var(--md-sys-color-on-surface-variant); }
+  .sks-status i { width: 8px; height: 8px; border-radius: 50%; background: #1e9e5a; box-shadow: 0 0 0 3px rgba(30, 158, 90, .2); }
+  .sks-item {
+    display: flex; align-items: center; gap: 16px; box-sizing: border-box; width: 100%; min-height: 56px; padding: 8px 24px;
+    border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+  }
+  button.sks-item:hover, a.sks-item:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); }
+  .sks-item:disabled { cursor: progress; opacity: .7; }
+  .sks-item > md-icon { color: var(--md-sys-color-on-surface-variant); flex: none; }
+  .sks-item.danger, .sks-item.danger > md-icon { color: var(--md-sys-color-error); }
+  .sks-item.static { cursor: default; }
+  .sks-item.static > md-icon { color: var(--md-sys-color-primary); }
+  .sks-item.warn > md-icon { color: var(--md-sys-color-error); }
+  .sks-item.busy > md-icon { animation: spin 1s linear infinite; }
+  .sks-label { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .sks-label-title { font-size: 16px; line-height: 24px; }
+  .sks-label-sub { font-size: 13px; line-height: 18px; color: var(--md-sys-color-on-surface-variant); }
+  .sks-label-sub:empty { display: none; }
+  .sks-label-sub.problem { color: var(--md-sys-color-error); }
+  .sks-text { margin: 4px 24px 8px; font-size: 13px; line-height: 20px; color: var(--md-sys-color-on-surface-variant); }
+  .sks-note { display: flex; gap: 8px; margin: 8px 24px 0; font-size: 12px; line-height: 18px; color: var(--md-sys-color-on-surface-variant); }
+  .sks-note md-icon { font-size: 18px; flex: none; }
+  .sks-version { margin: 16px 24px 0; font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+  @keyframes sks-fade { from { opacity: 0; } }
+  @keyframes sks-rise { from { opacity: 0; transform: translateY(24px) scale(.96); } }
   .sync-error { margin: 0; font-size: 13px; line-height: 18px; color: var(--md-sys-color-error); }
   .sync-error:empty { display: none; }
   #syncBtn.needs { position: relative; }
@@ -668,67 +710,102 @@ function openSyncDialog(initialError = "") {
   [p1, p2].forEach(i => { if (i) i.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); submit(); } }); });
 }
 
-// 同期の設定（ふだん同期がオンのとき。Toolbox の設定の「オンライン同期」を、記録メモ向けに軽くしたもの）
+// 同期の設定（同期がオンのとき）。SK's Toolbox の設定の画面（アカウントのカード + セクション + 項目の並び）と同じ作り
 function openSyncSettings() {
   if (syncDialog) return;
-  const dlg = mdEl("md-dialog", { class: "sync", "aria-label": "SK's Toolbox との同期" });
-  const logo = mdEl("img", { slot: "icon", src: "https://sk-hub.jp/assets/logo.svg", alt: "SK Hub Systems" });
-  const content = mdEl("div", { slot: "content" });
+  const acc = (accountBtn && accountBtn.account) || {};
+  const overlay = mdEl("div", { class: "sks-overlay" });
+  const panel = mdEl("div", { class: "sks-panel", role: "dialog", "aria-modal": "true", "aria-label": "設定" });
+  const bar = mdEl("div", { class: "sks-bar" });
+  const closeBtn = mdEl("md-icon-button", { "aria-label": "閉じる" });
+  closeBtn.appendChild(mdEl("md-icon", {}, "close"));
+  bar.append(closeBtn, mdEl("h2", {}, "設定"));
+  const body = mdEl("div", { class: "sks-body" });
+  panel.append(bar, body);
+  overlay.appendChild(panel);
 
-  const head = mdEl("div", { class: "sync-head" });
-  const badge = mdEl("span", { class: "sync-badge" });
-  const badgeIcon = mdEl("md-icon", {}, "cloud_done");
-  badge.appendChild(badgeIcon);
-  const txt = mdEl("div", { class: "sync-head-text" });
-  const state = mdEl("strong", {}, "同期はオンです");
-  const sub = mdEl("span");
-  txt.append(state, sub);
-  head.append(badge, txt);
-  content.appendChild(head);
-  content.appendChild(mdEl("p", { class: "sync-lead" }, "記録メモのメモを、SK's Toolbox の Memo と同期しています。Toolbox で装飾したメモは、ここでは文字だけが表示され、編集は Toolbox で行います。"));
-  const err = mdEl("p", { class: "sync-error", role: "alert" });
-  content.appendChild(err);
-  const note = mdEl("p", { class: "sync-note" });
+  // SK Hub Systems アカウント（表示だけ）
+  const card = mdEl("div", { class: "sks-account" });
+  const top = mdEl("div", { class: "sks-account-top" });
+  const avatar = mdEl("span", { class: "sks-avatar" });
+  if (acc.color) avatar.style.background = acc.color;
+  if (acc.photo) avatar.appendChild(mdEl("img", { src: acc.photo, alt: "", referrerpolicy: "no-referrer" }));
+  else avatar.textContent = acc.letter || "?";
+  const who = mdEl("div", { class: "sks-who" });
+  who.appendChild(mdEl("span", { class: "sks-name" }, acc.name || "SK Hub Systems アカウント"));
+  if (acc.email) who.appendChild(mdEl("span", { class: "sks-email" }, acc.email));
+  const status = mdEl("span", { class: "sks-status" });
+  status.append(mdEl("i"), document.createTextNode("SK Hub Systems アカウントでログイン中"));
+  who.appendChild(status);
+  top.append(avatar, who);
+  card.appendChild(top);
+  body.appendChild(card);
+
+  // 同期
+  const sec = mdEl("section", { class: "sks-section" });
+  sec.appendChild(mdEl("h3", { class: "sks-section-title" }, "SK's Toolbox との同期"));
+  const item = (tag, icon, title, sub, attrs = {}) => {
+    const e = mdEl(tag, { class: "sks-item", ...attrs });
+    e.appendChild(mdEl("md-icon", {}, icon));
+    const l = mdEl("span", { class: "sks-label" });
+    l.append(mdEl("span", { class: "sks-label-title" }, title), mdEl("span", { class: "sks-label-sub" }, sub || ""));
+    e.appendChild(l);
+    return e;
+  };
+  const stateRow = item("div", "cloud_done", "同期はオンです", "", { class: "sks-item static" });
+  const stateIcon = stateRow.querySelector("md-icon"), stateTitle = stateRow.querySelector(".sks-label-title"), stateSub = stateRow.querySelector(".sks-label-sub");
+  const nowRow = item("button", "sync", "今すぐ同期", "記録メモと Toolbox の Memo を、いまそろえます", { type: "button" });
+  const openRow = item("a", "open_in_new", "Toolbox の Memo を開く", "装飾したメモの編集は Toolbox で行います", { href: toolboxMemoUrl(syncState.uid || ""), target: "_blank", rel: "noopener" });
+  const stopRow = item("button", "link_off", "この端末で同期をやめる", "アカウントのデータは消えません", { type: "button", class: "sks-item danger" });
+  sec.append(stateRow, nowRow, openRow, stopRow);
+  const note = mdEl("p", { class: "sks-note" });
   note.append(mdEl("md-icon", {}, "encrypted"), mdEl("span", {}, "端末で暗号化してから、SK Hub Systems アカウントに保存しています。SK にも中身は読めません。"));
-  content.appendChild(note);
+  sec.appendChild(note);
+  body.appendChild(sec);
 
-  const actions = mdEl("div", { slot: "actions" });
-  const stop = mdEl("md-text-button", {}, "この端末で同期をやめる");
-  const open = mdEl("md-text-button", { href: toolboxMemoUrl(syncState.uid || ""), target: "_blank" }, "Toolbox の Memo");
-  const now = mdEl("md-filled-tonal-button", {}, "今すぐ同期");
-  const close = mdEl("md-text-button", {}, "閉じる");
-  actions.append(open, now, close);
-  content.appendChild(stop);
-  dlg.append(logo, mdEl("div", { slot: "headline" }, "SK's Toolbox との同期"), content, actions);
-  document.body.appendChild(dlg);
+  // アカウント
+  const sec2 = mdEl("section", { class: "sks-section" });
+  sec2.appendChild(mdEl("h3", { class: "sks-section-title" }, "アカウント"));
+  sec2.appendChild(item("a", "manage_accounts", "アカウントの設定を開く", "接続しているサービスなどを SK Hub Systems で確認します", { href: ACCOUNT_SERVICES_URL, target: "_blank", rel: "noopener" }));
+  body.appendChild(sec2);
+  body.appendChild(mdEl("p", { class: "sks-version" }, "記録メモ ・ SK Hub Systems アカウントの同期"));
+
+  document.body.appendChild(overlay);
+  const prevFocus = document.activeElement;
+  const close = () => {
+    document.removeEventListener("keydown", onKey, true);
+    overlay.remove();
+    syncDialog = null;
+    if (prevFocus && prevFocus.focus) prevFocus.focus();
+  };
+  const onKey = e => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+  document.addEventListener("keydown", onKey, true);
+  overlay.addEventListener("mousedown", e => { if (e.target === overlay) close(); });
+  closeBtn.addEventListener("click", close);
 
   let lastErr = "";
   const draw = msg => {
     if (msg !== undefined) lastErr = msg;
-    const problem = !!lastErr;
-    badge.classList.toggle("busy", syncing);
-    badge.classList.toggle("warn", problem && !syncing);
-    badgeIcon.textContent = syncing ? "sync" : problem ? "sync_problem" : "cloud_done";
-    state.textContent = problem && !syncing ? "同期できませんでした" : "同期はオンです";
-    sub.textContent = syncing ? "同期しています…"
-      : lastSyncedAt ? `最後に同期: ${new Date(lastSyncedAt).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })}`
-      : "まだ同期していません";
-    err.textContent = syncing ? "" : lastErr;
-    now.disabled = syncing;
+    const problem = !!lastErr && !syncing;
+    stateRow.classList.toggle("busy", syncing);
+    stateRow.classList.toggle("warn", problem);
+    stateIcon.textContent = syncing ? "sync" : problem ? "sync_problem" : "cloud_done";
+    stateTitle.textContent = problem ? "同期できませんでした" : "同期はオンです";
+    stateSub.classList.toggle("problem", problem);
+    stateSub.textContent = syncing ? "同期しています…" : problem ? lastErr
+      : lastSyncedAt ? `最後に同期: ${new Date(lastSyncedAt).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })}` : "まだ同期していません";
+    nowRow.disabled = syncing;
   };
-  const prevFocus = document.activeElement;
-  dlg.addEventListener("closed", () => { dlg.remove(); syncDialog = null; if (prevFocus && prevFocus.focus) prevFocus.focus(); });
-  close.addEventListener("click", () => dlg.close());
-  now.addEventListener("click", () => { draw(""); runSync({ silent: false }); });
-  stop.addEventListener("click", () => {
+  nowRow.addEventListener("click", () => { draw(""); runSync({ silent: false }); });
+  stopRow.addEventListener("click", () => {
     sync.forget();
     syncPendingError = "";
-    dlg.close();
+    close();
     refreshSyncState({ auto: false }).then(() => showSnackbar("この端末の同期をやめました。アカウントのデータは消えていません。"));
   });
   syncDialog = { update: draw, settings: true };
   draw("");
-  dlg.show();
+  closeBtn.focus();
 }
 
 async function refreshSyncState({ auto = true } = {}) {
