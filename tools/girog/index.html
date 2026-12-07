@@ -202,59 +202,33 @@
     margin-left: 4px;
   }
 
-  /* SK Hub 関連（アカウントのカードと、同期のダイアログ）だけ、SK Hub と同じ M PLUS 1 */
-  sk-account-button, .tbd {
+  /* SK Hub 関連（アカウントのカード）だけ、SK Hub と同じ M PLUS 1 */
+  sk-account-button { font-family: "M PLUS 1", "Noto Sans JP", sans-serif; }
+
+  /* SK Hub Systems の同期ダイアログ（Material 3 の md-dialog。この中だけ SK Hub の配色と M PLUS 1） */
+  md-dialog.sync {
     font-family: "M PLUS 1", "Noto Sans JP", sans-serif;
     --md-ref-typeface-brand: "M PLUS 1", "Noto Sans JP", sans-serif;
     --md-ref-typeface-plain: "M PLUS 1", "Noto Sans JP", sans-serif;
-  }
-  /* ---------- SK's Toolbox との連携のダイアログ（Toolbox の同期のダイアログと同じ見た目） ---------- */
-  /* ダイアログの中だけ、SK Hub（Toolbox）の配色 */
-  .tbd {
     --md-sys-color-primary: #314cbe; --md-sys-color-on-primary: #ffffff;
     --md-sys-color-surface: #faf8ff; --md-sys-color-on-surface: #1a1b22; --md-sys-color-on-surface-variant: #45464f;
     --md-sys-color-surface-container-high: #e7e7f2; --md-sys-color-surface-container-highest: #e1e2ec;
     --md-sys-color-outline: #767680; --md-sys-color-error: #ba1a1a;
-    --md-text-button-label-text-color: #314cbe;
-    --md-filled-button-container-color: #314cbe; --md-filled-button-label-text-color: #ffffff;
+    --md-sys-color-error-container: #ffdad6; --md-sys-color-on-error-container: #410002;
+    --md-sys-color-secondary-container: #dde1ff; --md-sys-color-on-secondary-container: #0a1a5c;
+    --md-dialog-container-color: #e7e7f2;
   }
-  .tbd-scrim {
-    position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px;
-    background: rgba(0, 0, 0, .32); animation: tbd-fade .2s linear;
+  md-dialog.sync [slot="icon"] img { width: 32px; height: 32px; display: block; }
+  md-dialog.sync [slot="content"] { display: flex; flex-direction: column; gap: 16px; }
+  md-dialog.sync md-filled-text-field { width: 100%; }
+  .sync-lead { margin: 0; font-size: 14px; line-height: 20px; color: var(--md-sys-color-on-surface-variant); }
+  .sync-warn {
+    display: flex; gap: 12px; margin: 0; padding: 12px 16px; border-radius: 12px; font-size: 13px; line-height: 19px;
+    background: var(--md-sys-color-error-container, #ffdad6); color: var(--md-sys-color-on-error-container, #410002);
   }
-  .tbd {
-    width: min(440px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto; box-sizing: border-box;
-    padding: 24px; border-radius: 28px; display: flex; flex-direction: column; gap: 12px;
-    background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface);
-    box-shadow: 0 4px 8px 3px rgba(0, 0, 0, .15), 0 1px 3px rgba(0, 0, 0, .3);
-    animation: tbd-rise .3s cubic-bezier(.2, 0, 0, 1);
-  }
-  .tbd-brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--md-sys-color-on-surface-variant); }
-  .tbd-brand img { width: 20px; height: 20px; }
-  .tbd > md-icon { align-self: center; font-size: 24px; color: var(--md-sys-color-on-surface-variant); }
-  .tbd-title { margin: 4px 0 4px; text-align: center; font-size: 24px; font-weight: 400; line-height: 32px; }
-  .tbd-text { margin: 0; font-size: 14px; line-height: 20px; color: var(--md-sys-color-on-surface-variant); }
-  .tbd-field {
-    display: flex; flex-direction: column; gap: 4px; padding: 8px 16px 6px; border-radius: 4px 4px 0 0;
-    background: var(--md-sys-color-surface-container-highest);
-    box-shadow: inset 0 -1px 0 var(--md-sys-color-on-surface-variant);
-  }
-  .tbd-field:focus-within { box-shadow: inset 0 -2px 0 var(--md-sys-color-primary); }
-  .tbd-field span { font-size: 12px; line-height: 16px; color: var(--md-sys-color-on-surface-variant); }
-  .tbd-field:focus-within span { color: var(--md-sys-color-primary); }
-  .tbd-field input { border: 0; outline: 0; background: transparent; padding: 2px 0 4px; font: inherit; font-size: 16px; color: inherit; width: 100%; }
-  .tbd-show { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--md-sys-color-on-surface-variant); cursor: pointer; }
-  .tbd-show input { width: 18px; height: 18px; margin: 0; accent-color: var(--md-sys-color-primary); }
-  .tbd-warn {
-    display: flex; gap: 8px; margin: 0; padding: 12px; border-radius: 12px; font-size: 13px; line-height: 19px;
-    background: color-mix(in srgb, var(--md-sys-color-error) 14%, transparent); color: var(--md-sys-color-on-surface);
-  }
-  .tbd-warn md-icon { font-size: 20px; flex: none; color: var(--md-sys-color-error); }
-  .tbd-error { margin: 0; font-size: 13px; line-height: 18px; color: var(--md-sys-color-error); }
-  .tbd-error:empty { display: none; }
-  .tbd-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
-  @keyframes tbd-fade { from { opacity: 0; } }
-  @keyframes tbd-rise { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+  .sync-warn md-icon { font-size: 20px; flex: none; }
+  .sync-error { margin: 0; font-size: 13px; line-height: 18px; color: var(--md-sys-color-error); }
+  .sync-error:empty { display: none; }
   #syncBtn.needs { position: relative; }
   #syncBtn.needs::after {
     content: ""; position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 50%;
@@ -280,10 +254,6 @@
   .editor-title[readonly], .editor-body[readonly] { cursor: default; }
   .trash-managed { font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
 
-  @media (max-width: 600px) {
-    .tbd-scrim { padding: 12px; }
-    .tbd { padding: 20px; }
-  }
 </style>
 </head>
 <body>
@@ -578,100 +548,90 @@ function renderSyncBar(error = "", { open = false } = {}) {
   if (open && !btn.hidden && st !== "ready") openSyncDialog(error);
 }
 
-// ダイアログの部品（Toolbox の passDialog と同じ作り）
-function tbdEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-function tbdIcon(name) { const i = document.createElement("md-icon"); i.textContent = name; return i; }
+// SK Hub Systems の同期ダイアログ（Material 3 の md-dialog: icon・headline・content・actions のスロット）
+const mdEl = (tag, attrs = {}, text) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (v === true) e.setAttribute(k, ""); else if (v !== false && v != null) e.setAttribute(k, v); }
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
 
 function openSyncDialog(initialError = "") {
   if (syncDialog) return;
   const st = syncState.status;
   const mode = st === "no-key" ? "create" : st === "locked" ? "unlock" : st === "not-connected" ? "connect" : "problem";
-  const scrim = tbdEl("div", "tbd-scrim");
-  const box = tbdEl("div", "tbd");
-  box.setAttribute("role", "dialog");
-  box.setAttribute("aria-modal", "true");
-  const icon = mode === "connect" ? "link" : mode === "problem" ? "sync_problem" : "encrypted";
   const title = mode === "create" ? "同期用のパスフレーズを決める" : mode === "unlock" ? "同期用のパスフレーズを入力"
     : mode === "connect" ? "SK's Toolbox と連携する" : "同期できません";
-  const lead = mode === "create" ? "Toolbox の Memo と同じパスフレーズにすると、Memo のメモをここでも読み書きできます。メモは、このパスフレーズで暗号化してから SK Hub Systems アカウントに保存します。SK にも中身は読めません。"
-    : mode === "unlock" ? "Toolbox の Memo で決めた、同期用のパスフレーズを入れてください。パスフレーズはサーバーに送りません。"
+  const lead = mode === "create" ? "SK Hub Systems アカウントで、Toolbox の Memo と同期します。Toolbox の Memo と同じパスフレーズにすると、Memo のメモをここでも読み書きできます。メモは、このパスフレーズで暗号化してから保存します。SK にも中身は読めません。"
+    : mode === "unlock" ? "SK Hub Systems アカウントの同期用のパスフレーズです。Toolbox の Memo で決めたものを入れてください。パスフレーズはサーバーに送りません。"
     : mode === "connect" ? "SK Hub Systems アカウントで SK's Toolbox に接続すると、Toolbox の Memo とメモをそろえられます。"
     : "少し待ってから、もう一度お試しください。";
-  const brand = tbdEl("div", "tbd-brand");
-  const logo = tbdEl("img"); logo.src = "https://sk-hub.jp/assets/logo.svg"; logo.alt = "";
-  brand.append(logo, tbdEl("span", "", "SK Hub Systems アカウント"));
-  box.append(brand, tbdIcon(icon), tbdEl("h2", "tbd-title", title), tbdEl("p", "tbd-text", lead));
-  box.setAttribute("aria-label", title);
+  const okLabel = mode === "create" ? "決めて同期を始める" : mode === "unlock" ? "同期を始める" : mode === "connect" ? "アカウントで接続する" : "もう一度試す";
+
+  const dlg = mdEl("md-dialog", { class: "sync", "aria-label": title });
+  const logo = mdEl("img", { slot: "icon", src: "https://sk-hub.jp/assets/logo.svg", alt: "SK Hub Systems" });
+  const content = mdEl("div", { slot: "content" });
+  content.appendChild(mdEl("p", { class: "sync-lead" }, lead));
 
   let p1 = null, p2 = null;
   if (mode === "create" || mode === "unlock") {
-    const field = label => {
-      const w = tbdEl("label", "tbd-field");
-      w.appendChild(tbdEl("span", "", label));
-      const input = tbdEl("input");
-      input.type = "password"; input.maxLength = 200;
-      input.autocomplete = mode === "create" ? "new-password" : "current-password";
-      w.appendChild(input);
-      box.appendChild(w);
-      return input;
+    const field = (label, withToggle) => {
+      const f = mdEl("md-filled-text-field", { label, type: "password", autocomplete: mode === "create" ? "new-password" : "current-password" });
+      if (withToggle) {
+        const t = mdEl("md-icon-button", { slot: "trailing-icon", toggle: true, "aria-label": "パスフレーズを表示" });
+        t.append(mdEl("md-icon", {}, "visibility"), mdEl("md-icon", { slot: "selected" }, "visibility_off"));
+        t.addEventListener("click", () => { const type = t.selected ? "text" : "password"; p1.type = type; if (p2) p2.type = type; });
+        f.appendChild(t);
+      }
+      content.appendChild(f);
+      return f;
     };
-    p1 = field(mode === "create" ? "パスフレーズ（8 文字以上）" : "パスフレーズ");
+    p1 = field(mode === "create" ? "パスフレーズ（8 文字以上）" : "パスフレーズ", true);
     p2 = mode === "create" ? field("もう一度") : null;
-    const show = tbdEl("label", "tbd-show");
-    const showBox = tbdEl("input"); showBox.type = "checkbox";
-    show.append(showBox, tbdEl("span", "", "パスフレーズを表示"));
-    showBox.addEventListener("change", () => { p1.type = showBox.checked ? "text" : "password"; if (p2) p2.type = p1.type; });
-    box.appendChild(show);
     if (mode === "create") {
-      const warn = tbdEl("p", "tbd-warn");
-      warn.append(tbdIcon("warning"), tbdEl("span", "", "パスフレーズを忘れると、アカウントに保存したデータは読み出せなくなります。SK にも元に戻せません（この端末のデータは消えません）。"));
-      box.appendChild(warn);
+      const warn = mdEl("p", { class: "sync-warn" });
+      warn.append(mdEl("md-icon", {}, "warning"), mdEl("span", {}, "パスフレーズを忘れると、アカウントに保存したデータは読み出せなくなります。SK にも元に戻せません（この端末のデータは消えません）。"));
+      content.appendChild(warn);
     }
   }
-  const err = tbdEl("p", "tbd-error");
-  err.setAttribute("role", "alert");
-  err.textContent = initialError;
-  box.appendChild(err);
+  const err = mdEl("p", { class: "sync-error", role: "alert" }, initialError);
+  content.appendChild(err);
 
-  const actions = tbdEl("div", "tbd-actions");
-  const cancel = document.createElement("md-text-button"); cancel.textContent = "キャンセル";
-  const okLabel = mode === "create" ? "決めて同期を始める" : mode === "unlock" ? "同期を始める" : mode === "connect" ? "アカウントで接続する" : "もう一度試す";
-  const ok = document.createElement("md-filled-button"); ok.textContent = okLabel;
+  const actions = mdEl("div", { slot: "actions" });
+  const cancel = mdEl("md-text-button", {}, "キャンセル");
+  const ok = mdEl("md-filled-button", {}, okLabel);
   actions.append(cancel, ok);
-  box.appendChild(actions);
-  scrim.appendChild(box);
-  document.body.appendChild(scrim);
+  dlg.append(logo, mdEl("div", { slot: "headline" }, title), content, actions);
+  document.body.appendChild(dlg);
 
+  let busyNow = false;
   const prevFocus = document.activeElement;
-  const close = () => {
-    document.removeEventListener("keydown", onKey, true);
-    scrim.remove();
-    syncDialog = null;
-    if (prevFocus && prevFocus.focus) prevFocus.focus();
-  };
-  const onKey = e => { if (e.key === "Escape" && !ok.disabled) { e.stopPropagation(); close(); } };
-  document.addEventListener("keydown", onKey, true);
-  scrim.addEventListener("mousedown", e => { if (e.target === scrim && !ok.disabled) close(); });
-  cancel.addEventListener("click", () => { if (!ok.disabled) close(); });
+  dlg.addEventListener("cancel", e => { if (busyNow) e.preventDefault(); }); // 確かめているあいだは閉じない
+  dlg.addEventListener("closed", () => { dlg.remove(); syncDialog = null; if (prevFocus && prevFocus.focus) prevFocus.focus(); });
+  dlg.addEventListener("opened", () => { if (p1) p1.focus(); });
+  cancel.addEventListener("click", () => { if (!busyNow) dlg.close(); });
   syncDialog = { update: msg => { err.textContent = msg || ""; } };
-  if (p1) p1.focus();
+  dlg.show();
 
-  const busy = on => { ok.disabled = cancel.disabled = on; ok.textContent = on ? "確かめています…" : okLabel; };
+  const busy = on => { busyNow = on; ok.disabled = cancel.disabled = on; ok.textContent = on ? "確かめています…" : okLabel; };
   async function submit() {
-    if (ok.disabled) return;
+    if (busyNow) return;
     err.textContent = "";
-    if (mode === "connect") { window.open(ACCOUNT_SERVICES_URL, "_blank", "noopener"); close(); return; }
-    if (mode === "problem") { close(); await refreshSyncState({ auto: true }); return; }
+    if (p1) { p1.error = false; p1.errorText = ""; }
+    if (p2) { p2.error = false; p2.errorText = ""; }
+    if (mode === "connect") { window.open(ACCOUNT_SERVICES_URL, "_blank", "noopener"); dlg.close(); return; }
+    if (mode === "problem") { dlg.close(); await refreshSyncState({ auto: true }); return; }
     const v = p1.value;
     if (mode === "create") {
-      if (v.length < 8) { err.textContent = "8 文字以上にしてください"; p1.focus(); return; }
-      if (v !== p2.value) { err.textContent = "2 つのパスフレーズが違います"; p2.focus(); return; }
+      if (v.length < 8) { p1.error = true; p1.errorText = "8 文字以上にしてください"; p1.focus(); return; }
+      if (v !== p2.value) { p2.error = true; p2.errorText = "2 つのパスフレーズが違います"; p2.focus(); return; }
     } else if (!v) { p1.focus(); return; }
     busy(true);
     try {
       if (mode === "create") await sync.createKey(v); else await sync.unlock(v);
       syncPendingError = "";
-      close();
+      busyNow = false;
+      dlg.close();
       syncState = await sync.state();
       renderSyncBar();
       if (syncState.status === "ready") {
@@ -681,7 +641,7 @@ function openSyncDialog(initialError = "") {
     } catch (e) {
       busy(false);
       const code = e && e.code;
-      if (code === "wrong") err.textContent = "パスフレーズが違います";
+      if (code === "wrong") { p1.error = true; p1.errorText = "パスフレーズが違います"; }
       else if (code === "exists") err.textContent = "ほかの端末で、もうパスフレーズが決まっています。閉じて、もう一度「同期」を押してください。";
       else if (code === "no-key") err.textContent = "パスフレーズがまだありません。閉じて、もう一度「同期」を押してください。";
       else { console.error("[記録メモ] パスフレーズの確認に失敗しました。", e); err.textContent = "うまくいきませんでした。インターネットの接続を確認して、もう一度お試しください。"; }
