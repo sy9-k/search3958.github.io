@@ -201,33 +201,47 @@
     margin-left: 4px;
   }
 
-  /* ---------- SK's Toolbox の Memo との同期のバー ---------- */
-  .syncbar {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    margin: 0 20px 6px; padding: 12px 16px; border-radius: 20px;
-    background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
-    font-size: 13px; line-height: 1.55;
+  /* ---------- SK's Toolbox との連携のダイアログ（Toolbox の同期のダイアログと同じ見た目） ---------- */
+  .tbd-scrim {
+    position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px;
+    background: rgba(0, 0, 0, .32); animation: tbd-fade .2s linear;
   }
-  .syncbar[hidden] { display: none; }
-  .syncbar > md-icon { font-size: 22px; flex: none; }
-  .syncbar-text { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .syncbar-text strong { font-size: 14px; font-weight: 600; }
-  .syncbar form { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-  .syncbar form[hidden] { display: none; }
-  .syncbar input {
-    width: 220px; max-width: 100%; height: 40px; padding: 0 16px; border-radius: 20px;
-    border: 1px solid var(--md-sys-color-outline); background: var(--md-sys-color-surface);
-    color: var(--md-sys-color-on-surface); font-size: 14px; outline: none;
+  .tbd {
+    width: min(440px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto; box-sizing: border-box;
+    padding: 24px; border-radius: 28px; display: flex; flex-direction: column; gap: 12px;
+    background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface);
+    box-shadow: 0 4px 8px 3px rgba(0, 0, 0, .15), 0 1px 3px rgba(0, 0, 0, .3);
+    animation: tbd-rise .3s cubic-bezier(.2, 0, 0, 1);
   }
-  .syncbar input:focus { border-color: var(--md-sys-color-primary); }
-  .syncbar .link { color: var(--md-sys-color-primary); font-weight: 600; }
-  .syncbar .bar-close {
-    border: 0; background: transparent; color: inherit; opacity: .75; cursor: pointer;
-    padding: 8px 10px; border-radius: 12px; font-size: 12px;
+  .tbd > md-icon { align-self: center; font-size: 24px; color: var(--md-sys-color-on-surface-variant); }
+  .tbd-title { margin: 4px 0 4px; text-align: center; font-size: 24px; font-weight: 400; line-height: 32px; }
+  .tbd-text { margin: 0; font-size: 14px; line-height: 20px; color: var(--md-sys-color-on-surface-variant); }
+  .tbd-field {
+    display: flex; flex-direction: column; gap: 4px; padding: 8px 16px 6px; border-radius: 4px 4px 0 0;
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+    box-shadow: inset 0 -1px 0 var(--md-sys-color-on-surface-variant, #49454f);
   }
-  .syncbar .bar-close:hover { background: color-mix(in srgb, currentColor 10%, transparent); opacity: 1; }
-  .syncbar .err { flex: 1 1 100%; color: var(--md-sys-color-error); font-size: 12px; }
-  .syncbar .err[hidden] { display: none; }
+  .tbd-field:focus-within { box-shadow: inset 0 -2px 0 var(--md-sys-color-primary); }
+  .tbd-field span { font-size: 12px; line-height: 16px; color: var(--md-sys-color-on-surface-variant); }
+  .tbd-field:focus-within span { color: var(--md-sys-color-primary); }
+  .tbd-field input { border: 0; outline: 0; background: transparent; padding: 2px 0 4px; font: inherit; font-size: 16px; color: inherit; width: 100%; }
+  .tbd-show { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--md-sys-color-on-surface-variant); cursor: pointer; }
+  .tbd-show input { width: 18px; height: 18px; margin: 0; accent-color: var(--md-sys-color-primary); }
+  .tbd-warn {
+    display: flex; gap: 8px; margin: 0; padding: 12px; border-radius: 12px; font-size: 13px; line-height: 19px;
+    background: color-mix(in srgb, var(--md-sys-color-error) 14%, transparent); color: var(--md-sys-color-on-surface);
+  }
+  .tbd-warn md-icon { font-size: 20px; flex: none; color: var(--md-sys-color-error); }
+  .tbd-error { margin: 0; font-size: 13px; line-height: 18px; color: var(--md-sys-color-error); }
+  .tbd-error:empty { display: none; }
+  .tbd-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  @keyframes tbd-fade { from { opacity: 0; } }
+  @keyframes tbd-rise { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+  #syncBtn.needs { position: relative; }
+  #syncBtn.needs::after {
+    content: ""; position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--md-sys-color-error); box-shadow: 0 0 0 2px var(--md-sys-color-surface); pointer-events: none;
+  }
   #syncBtn.syncing md-icon { animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -249,9 +263,8 @@
   .trash-managed { font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
 
   @media (max-width: 600px) {
-    .syncbar { margin: 0 12px 6px; padding: 12px; }
-    .syncbar form { flex: 1 1 100%; }
-    .syncbar input { flex: 1; width: auto; }
+    .tbd-scrim { padding: 12px; }
+    .tbd { padding: 20px; }
   }
 </style>
 </head>
@@ -279,22 +292,6 @@
       <sk-account-button id="accountBtn" app="girog" base="https://sk-hub.jp"></sk-account-button>
     </div>
   </header>
-
-  <!-- SK's Toolbox の Memo との同期（パスフレーズの入力・連携の案内） -->
-  <div class="syncbar" id="syncBar" role="region" aria-label="SK's Toolbox との同期" hidden>
-    <md-icon id="syncBarIcon">cloud_sync</md-icon>
-    <div class="syncbar-text">
-      <strong id="syncBarTitle"></strong>
-      <span id="syncBarLead"></span>
-    </div>
-    <form id="ppForm" hidden>
-      <input id="ppInput" type="password" placeholder="パスフレーズ" autocomplete="current-password" aria-label="同期用のパスフレーズ">
-      <md-filled-button id="ppSubmit" type="button">解除</md-filled-button>
-    </form>
-    <a class="link" id="syncBarLink" href="https://sk-hub.jp/account/#services" target="_blank" rel="noopener" hidden>アカウントで接続する</a>
-    <button class="bar-close" id="syncBarClose" type="button">あとで</button>
-    <span class="err" id="syncBarError" hidden></span>
-  </div>
 
   <main class="content">
     <div class="grid" id="grid" aria-live="polite"></div>
@@ -550,50 +547,128 @@ function setSyncIcon(state) {
   btn.title = lastSyncedAt ? `最後の同期: ${new Date(lastSyncedAt).toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" })}` : "SK's Toolbox と同期";
 }
 
-function renderSyncBar(error = "") {
-  const bar = $("syncBar");
-  const title = $("syncBarTitle"), lead = $("syncBarLead"), icon = $("syncBarIcon");
-  const form = $("ppForm"), input = $("ppInput"), submit = $("ppSubmit");
-  const link = $("syncBarLink"), close = $("syncBarClose"), err = $("syncBarError");
+// 同期のボタン。アカウントでログインしているときに出す（連携前・パスフレーズ前は赤い点で知らせる。押すとダイアログが開く）
+let syncDialog = null;
+let syncPendingError = "";
+function renderSyncBar(error = "", { open = false } = {}) {
   const st = syncState.status;
-  form.hidden = true; link.hidden = true; close.hidden = true;
-  // 同期のボタンは、アカウントでログインして Toolbox と連携しているときだけ出す（パスフレーズがまだでも、押すとこのバーを開く）
-  $("syncBtn").hidden = !user || st === "signed-out" || st === "not-connected" || st === "loading";
-  if (!user || st === "signed-out" || (st === "ready" && !error)) { bar.hidden = true; return; }
-  bar.hidden = false;
-  err.hidden = !error;
-  err.textContent = error;
-  if (st === "no-key") {
-    icon.textContent = "key";
-    title.textContent = "Toolbox の Memo とそろえる";
-    lead.textContent = "はじめに、同期用のパスフレーズを決めます。Toolbox で使っているものと同じにすると、Memo のメモをここでも読み書きできます。";
-    form.hidden = false;
-    submit.textContent = "決める";
-    input.placeholder = "パスフレーズ（8文字以上）";
-    input.autocomplete = "new-password";
-    close.hidden = false;
-  } else if (st === "locked") {
-    icon.textContent = "lock";
-    title.textContent = "パスフレーズを入れる";
-    lead.textContent = "Toolbox の Memo と同じパスフレーズを入れると、メモをそろえます。パスフレーズはサーバーに送りません。";
-    form.hidden = false;
-    submit.textContent = "解除";
-    input.placeholder = "パスフレーズ";
-    input.autocomplete = "current-password";
-    close.hidden = false;
-  } else if (st === "not-connected") {
-    icon.textContent = "link";
-    title.textContent = "SK's Toolbox と連携する";
-    lead.textContent = "SK Hub Systems アカウントで SK's Toolbox に接続すると、Toolbox の Memo とメモをそろえられます。";
-    link.hidden = false;
-    link.href = ACCOUNT_SERVICES_URL;
-    close.hidden = false;
-  } else {
-    icon.textContent = "error";
-    title.textContent = "同期できません";
-    lead.textContent = "少し待ってから、もう一度お試しください。";
-    close.hidden = false;
+  const btn = $("syncBtn");
+  btn.hidden = !user || st === "signed-out" || st === "loading";
+  btn.classList.toggle("needs", !btn.hidden && st !== "ready");
+  if (error) syncPendingError = error;
+  if (syncDialog) { syncDialog.update(error); return; }
+  if (open && !btn.hidden && st !== "ready") openSyncDialog(error);
+}
+
+// ダイアログの部品（Toolbox の passDialog と同じ作り）
+function tbdEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function tbdIcon(name) { const i = document.createElement("md-icon"); i.textContent = name; return i; }
+
+function openSyncDialog(initialError = "") {
+  if (syncDialog) return;
+  const st = syncState.status;
+  const mode = st === "no-key" ? "create" : st === "locked" ? "unlock" : st === "not-connected" ? "connect" : "problem";
+  const scrim = tbdEl("div", "tbd-scrim");
+  const box = tbdEl("div", "tbd");
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  const icon = mode === "connect" ? "link" : mode === "problem" ? "sync_problem" : "encrypted";
+  const title = mode === "create" ? "同期用のパスフレーズを決める" : mode === "unlock" ? "同期用のパスフレーズを入力"
+    : mode === "connect" ? "SK's Toolbox と連携する" : "同期できません";
+  const lead = mode === "create" ? "Toolbox の Memo と同じパスフレーズにすると、Memo のメモをここでも読み書きできます。メモは、このパスフレーズで暗号化してから SK Hub Systems アカウントに保存します。SK にも中身は読めません。"
+    : mode === "unlock" ? "Toolbox の Memo で決めた、同期用のパスフレーズを入れてください。パスフレーズはサーバーに送りません。"
+    : mode === "connect" ? "SK Hub Systems アカウントで SK's Toolbox に接続すると、Toolbox の Memo とメモをそろえられます。"
+    : "少し待ってから、もう一度お試しください。";
+  box.append(tbdIcon(icon), tbdEl("h2", "tbd-title", title), tbdEl("p", "tbd-text", lead));
+  box.setAttribute("aria-label", title);
+
+  let p1 = null, p2 = null;
+  if (mode === "create" || mode === "unlock") {
+    const field = label => {
+      const w = tbdEl("label", "tbd-field");
+      w.appendChild(tbdEl("span", "", label));
+      const input = tbdEl("input");
+      input.type = "password"; input.maxLength = 200;
+      input.autocomplete = mode === "create" ? "new-password" : "current-password";
+      w.appendChild(input);
+      box.appendChild(w);
+      return input;
+    };
+    p1 = field(mode === "create" ? "パスフレーズ（8 文字以上）" : "パスフレーズ");
+    p2 = mode === "create" ? field("もう一度") : null;
+    const show = tbdEl("label", "tbd-show");
+    const showBox = tbdEl("input"); showBox.type = "checkbox";
+    show.append(showBox, tbdEl("span", "", "パスフレーズを表示"));
+    showBox.addEventListener("change", () => { p1.type = showBox.checked ? "text" : "password"; if (p2) p2.type = p1.type; });
+    box.appendChild(show);
+    if (mode === "create") {
+      const warn = tbdEl("p", "tbd-warn");
+      warn.append(tbdIcon("warning"), tbdEl("span", "", "パスフレーズを忘れると、アカウントに保存したデータは読み出せなくなります。SK にも元に戻せません（この端末のデータは消えません）。"));
+      box.appendChild(warn);
+    }
   }
+  const err = tbdEl("p", "tbd-error");
+  err.setAttribute("role", "alert");
+  err.textContent = initialError;
+  box.appendChild(err);
+
+  const actions = tbdEl("div", "tbd-actions");
+  const cancel = document.createElement("md-text-button"); cancel.textContent = "キャンセル";
+  const okLabel = mode === "create" ? "決めて同期を始める" : mode === "unlock" ? "同期を始める" : mode === "connect" ? "アカウントで接続する" : "もう一度試す";
+  const ok = document.createElement("md-filled-button"); ok.textContent = okLabel;
+  actions.append(cancel, ok);
+  box.appendChild(actions);
+  scrim.appendChild(box);
+  document.body.appendChild(scrim);
+
+  const prevFocus = document.activeElement;
+  const close = () => {
+    document.removeEventListener("keydown", onKey, true);
+    scrim.remove();
+    syncDialog = null;
+    if (prevFocus && prevFocus.focus) prevFocus.focus();
+  };
+  const onKey = e => { if (e.key === "Escape" && !ok.disabled) { e.stopPropagation(); close(); } };
+  document.addEventListener("keydown", onKey, true);
+  scrim.addEventListener("mousedown", e => { if (e.target === scrim && !ok.disabled) close(); });
+  cancel.addEventListener("click", () => { if (!ok.disabled) close(); });
+  syncDialog = { update: msg => { err.textContent = msg || ""; } };
+  if (p1) p1.focus();
+
+  const busy = on => { ok.disabled = cancel.disabled = on; ok.textContent = on ? "確かめています…" : okLabel; };
+  async function submit() {
+    if (ok.disabled) return;
+    err.textContent = "";
+    if (mode === "connect") { window.open(ACCOUNT_SERVICES_URL, "_blank", "noopener"); close(); return; }
+    if (mode === "problem") { close(); await refreshSyncState({ auto: true }); return; }
+    const v = p1.value;
+    if (mode === "create") {
+      if (v.length < 8) { err.textContent = "8 文字以上にしてください"; p1.focus(); return; }
+      if (v !== p2.value) { err.textContent = "2 つのパスフレーズが違います"; p2.focus(); return; }
+    } else if (!v) { p1.focus(); return; }
+    busy(true);
+    try {
+      if (mode === "create") await sync.createKey(v); else await sync.unlock(v);
+      syncPendingError = "";
+      close();
+      syncState = await sync.state();
+      renderSyncBar();
+      if (syncState.status === "ready") {
+        await runSync({ silent: false });
+        if (lastSyncedAt) showSnackbar("Toolbox の Memo とつながりました。");
+      }
+    } catch (e) {
+      busy(false);
+      const code = e && e.code;
+      if (code === "wrong") err.textContent = "パスフレーズが違います";
+      else if (code === "exists") err.textContent = "ほかの端末で、もうパスフレーズが決まっています。閉じて、もう一度「同期」を押してください。";
+      else if (code === "no-key") err.textContent = "パスフレーズがまだありません。閉じて、もう一度「同期」を押してください。";
+      else { console.error("[記録メモ] パスフレーズの確認に失敗しました。", e); err.textContent = "うまくいきませんでした。インターネットの接続を確認して、もう一度お試しください。"; }
+      if (p1) p1.focus();
+    }
+  }
+  ok.addEventListener("click", submit);
+  [p1, p2].forEach(i => { if (i) i.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); submit(); } }); });
 }
 
 async function refreshSyncState({ auto = true } = {}) {
@@ -686,15 +761,14 @@ async function handleSyncError(e, silent) {
   if (code === "locked" || code === "key-changed") {
     if (code === "key-changed") sync.forget();
     syncState = await sync.state().catch(() => ({ status: "locked" }));
-    renderSyncBar(code === "key-changed" ? "パスフレーズがほかの端末で作り直されました。もう一度入れてください。" : "");
+    renderSyncBar(code === "key-changed" ? "パスフレーズがほかの端末で作り直されました。もう一度入れてください。" : "", { open: !silent });
     return;
   }
   if (code === "memo-lock") {
-    renderSyncBar("Toolbox のロックの設定と食いちがうため、同期を止めました。Toolbox の設定を確認してください。");
+    showSnackbar("Toolbox のロックの設定と食いちがうため、同期を止めました。Toolbox の設定を確認してください。");
     return;
   }
   if (!silent) showSnackbar("同期できませんでした。通信を確かめて、もう一度お試しください。");
-  renderSyncBar("同期できませんでした（通信）。少し待ってから、もう一度お試しください。");
 }
 
 // 同期をまとめて 1 本ずつ動かす（編集のたびに走らないよう、少し待ってから）
@@ -711,58 +785,9 @@ function scheduleSync() {
 
 $("syncBtn").onclick = () => {
   if (syncState.status === "ready") runSync({ silent: false });
-  else {
-    // パスフレーズを入れる前・あとで閉じたときは、バーをもう一度開いて入力欄に移る
-    renderSyncBar();
-    if (!$("ppForm").hidden) $("ppInput").focus();
-  }
+  else openSyncDialog(syncPendingError);
 };
 let syncQueue = Promise.resolve();
-
-async function submitPassphrase() {
-  const input = $("ppInput");
-  const passphrase = input.value;
-  if (!passphrase) return;
-  if (syncState.status === "no-key" && passphrase.length < 8) {
-    renderSyncBar("パスフレーズは 8 文字以上にしてください。");
-    return;
-  }
-  $("ppSubmit").disabled = true;
-  renderSyncBar();
-  try {
-    if (syncState.status === "no-key") await sync.createKey(passphrase);
-    else await sync.unlock(passphrase);
-    input.value = "";
-    syncState = await sync.state();
-    renderSyncBar();
-    const before = syncState.status;
-    if (before === "ready") {
-      await runSync({ silent: false });
-      if (lastSyncedAt) showSnackbar("Toolbox の Memo とつながりました。");
-    }
-  } catch (err) {
-    const code = err && err.code;
-    if (code === "wrong") renderSyncBar("パスフレーズがちがいます。Toolbox で使っているものを入れてください。");
-    else if (code === "exists") {
-      syncState = await sync.state().catch(() => ({ status: "locked" }));
-      renderSyncBar("ほかの端末で、もうパスフレーズが決まっています。Toolbox で使っているパスフレーズを入れてください。");
-    } else if (code === "no-key") {
-      syncState = await sync.state().catch(() => ({ status: "no-key" }));
-      renderSyncBar("パスフレーズがまだありません。先に決めてください。");
-    } else {
-      console.error("[記録メモ] パスフレーズの確認に失敗しました。", err);
-      renderSyncBar("確認できませんでした。通信を確かめて、もう一度お試しください。");
-    }
-  } finally {
-    $("ppSubmit").disabled = false;
-  }
-}
-
-// 入力欄で Enter（フォームの submit）でも、ボタンを押しても、同じように動かす
-$("ppForm").addEventListener("submit", e => { e.preventDefault(); submitPassphrase(); });
-$("ppSubmit").addEventListener("click", e => { e.preventDefault(); submitPassphrase(); });
-
-$("syncBarClose").onclick = () => { $("syncBar").hidden = true; };
 
 // 画面に戻ってきたとき・タブが前になったときに、Toolbox 側の変更を取りに行く
 //   （パスフレーズを入れる前・Toolbox の連携前は、状態を確かめ直す）
