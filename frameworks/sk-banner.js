@@ -122,6 +122,23 @@ header > a[data-headerv2-sk-account].is-on{cursor:pointer}
   link.addEventListener("click", (e) => { e.preventDefault(); if (!user) login(); });
 }
 
+// メニュー「系列全体」の「アカウントの管理」は、旧 0F8 アカウントではなく SK Hub Systems アカウントに通す。
+//   ・ログイン中: アカウントのページ（account.sk-hub.jp）を開く
+//   ・未ログイン: ログインに誘導し、ログイン後は上のバーに「アカウント」が出る
+// 旧 0F8 アカウントのページ（/accounts/）自体は、そのまま残してある
+document.addEventListener("click", async (e) => {
+  const a = e.target instanceof Element ? e.target.closest("#headerv2-menu a.headerv2-menu-link") : null;
+  if (!a) return;
+  let url;
+  try { url = new URL(a.href, location.href); } catch (err) { return; }
+  const isAccountManage = url.href === ACCOUNT_URL || (url.hostname === "search3958.github.io" && /^\/accounts\/(index\.html)?$/.test(url.pathname));
+  if (!isAccountManage) return;
+  e.preventDefault();
+  // 未ログインならログインのポップアップを開く（クリックの中で呼ぶ必要がある）。ログイン後は、上のバーに「アカウント」が出る
+  if (!user) { login(); return; }
+  window.open(ACCOUNT_URL, "_blank", "noopener");
+}, true);
+
 // ログイン状態の購読はリンクの有無に関係なく行う
 skOnUser((u) => {
   user = u;
